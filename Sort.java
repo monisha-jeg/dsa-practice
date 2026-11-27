@@ -65,19 +65,19 @@ public class Sort {
         int[] secondArr = mergeSort(getSubArray(arr, mid, arr.length));
 
         int newArr[] = new int[arr.length];
-        int p1 = 0, p2 = 0, np = 0;
-        while (p1 < firstArr.length && p2 < secondArr.length) {
-            if (firstArr[p1] < secondArr[p2]) {
-                newArr[np++] = firstArr[p1++];
+        int pointer1 = 0, pointer2 = 0, newArrayPointer = 0;
+        while (pointer1 < firstArr.length && pointer2 < secondArr.length) {
+            if (firstArr[pointer1] < secondArr[pointer2]) {
+                newArr[newArrayPointer++] = firstArr[pointer1++];
             } else {
-                newArr[np++] = secondArr[p2++];
+                newArr[newArrayPointer++] = secondArr[pointer2++];
             }
         }
-        while (p1 < firstArr.length) {
-            newArr[np++] = firstArr[p1++];
+        while (pointer1 < firstArr.length) {
+            newArr[newArrayPointer++] = firstArr[pointer1++];
         }
-        while (p2 < secondArr.length) {
-            newArr[np++] = secondArr[p2++];
+        while (pointer2 < secondArr.length) {
+            newArr[newArrayPointer++] = secondArr[pointer2++];
         }
         return newArr;
     }
@@ -98,19 +98,19 @@ public class Sort {
         mergeSortWithoutExtraSubArrays(arr, start, mid, sortedArray);
         mergeSortWithoutExtraSubArrays(arr, mid, end, sortedArray);
 
-        int p1 = start, p2 = mid, np = start;
-        while (p1 < mid && p2 < end) {
-            if (arr[p1] < arr[p2]) {
-                sortedArray[np++] = arr[p1++];
+        int pointer1 = start, pointer2 = mid, newArrayPointer = start;
+        while (pointer1 < mid && pointer2 < end) {
+            if (arr[pointer1] < arr[pointer2]) {
+                sortedArray[newArrayPointer++] = arr[pointer1++];
             } else {
-                sortedArray[np++] = arr[p2++];
+                sortedArray[newArrayPointer++] = arr[pointer2++];
             }
         }
-        while (p1 < mid) {
-            sortedArray[np++] = arr[p1++];
+        while (pointer1 < mid) {
+            sortedArray[newArrayPointer++] = arr[pointer1++];
         }
-        while (p2 < end) {
-            sortedArray[np++] = arr[p2++];
+        while (pointer2 < end) {
+            sortedArray[newArrayPointer++] = arr[pointer2++];
         }
 
         for (int i = start; i < end; i++) {
@@ -147,27 +147,28 @@ public class Sort {
 
     // Related - see also https://www.geeksforgeeks.org/dsa/quickselect-algorithm/.
     public static int[] quickSort(int[] arr) {
-        quickSort(arr, 0, arr.length - 1);
+        quickSort(arr, 0, arr.length);
         return arr;
     }
 
-    public static void quickSort(int[] arr, int left, int right) {
-        if (left >= right)
+    public static void quickSort(int[] arr, int start, int end) {
+        if (end - start <= 1)
             return;
-        int pivot = partition(arr, left, right);
-        quickSort(arr, left, pivot - 1);
-        quickSort(arr, pivot + 1, right);
+        int pivot = partition(arr, start, end);
+        quickSort(arr, start, pivot);
+        quickSort(arr, pivot + 1, end);
     }
 
-    public static int partition(int[] arr, int left, int right) {
-        int pivotValue = arr[right];
-        int lastOfLesserValuesPlusOne = left;
-        for (int i = left; i < right; i++)
+    public static int partition(int[] arr, int start, int end) {
+        int pivotIndex = end - 1;
+        int pivotValue = arr[pivotIndex];
+        int lastOfLesserValuesPlusOne = start;
+        for (int i = start; i < pivotIndex; i++)
             if (arr[i] < pivotValue) {
                 swap(arr, i, lastOfLesserValuesPlusOne);
                 lastOfLesserValuesPlusOne++;
             }
-        swap(arr, lastOfLesserValuesPlusOne, right);
+        swap(arr, lastOfLesserValuesPlusOne, pivotIndex);
         return lastOfLesserValuesPlusOne;
     }
 
