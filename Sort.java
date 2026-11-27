@@ -133,11 +133,10 @@ public class Sort {
         for (int e : arr)
             counts[e]++;
 
-        // Cumulative counts.
+        // Cumulative counts = count of numbers before i.
         int cumulativeCounts = 0;
-        for (int i = 0; i < counts.length; i++) {
-            cumulativeCounts += counts[i];
-            counts[i] = cumulativeCounts - 1; // counts are 1-based but indices are 0-based.
+        for (int i = 1; i < counts.length; i++) {
+            counts[i] += counts[i-1] - 1; // counts are 1-based but indices are 0-based.
         }
 
         int[] sortedArr = new int[arr.length];
