@@ -162,13 +162,13 @@ public class Sort {
     public static int partition(int[] arr, int start, int end) {
         int pivotIndex = end - 1;
         int pivotValue = arr[pivotIndex];
-        int lastOfLesserValuesPlusOne = start;
+        int biggerValuesStart = start;
         for (int i = start; i < pivotIndex; i++)
             if (arr[i] < pivotValue) {
-                swap(arr, i, lastOfLesserValuesPlusOne);
-                lastOfLesserValuesPlusOne++;
+                swap(arr, i, biggerValuesStart);
+                biggerValuesStart++;
             }
-        swap(arr, lastOfLesserValuesPlusOne, pivotIndex);
+        swap(arr, biggerValuesStart, pivotIndex);
         return lastOfLesserValuesPlusOne;
     }
 
