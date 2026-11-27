@@ -121,29 +121,29 @@ public class Sort {
     public static int[] countingSort(int[] arr) {
         if (arr.length <= 1)
             return arr;
-        
-        // Max value.
-        int maxValueInArr = arr[0];
-        for (int e : arr)
-            if (e > maxValueInArr)
-                maxValueInArr = e;
 
-        // Counts.
-        int[] counts = new int[maxValueInArr + 1]; // we can have 0, 1, ...maxValueInArr as candidate numbers.
-        for (int e : arr)
-            counts[e]++;
-
-        // Cumulative counts = count of numbers before i.
-        int cumulativeCounts = 0;
-        for (int i = 1; i < counts.length; i++) {
-            counts[i] += counts[i-1] - 1; // counts are 1-based but indices are 0-based.
+        int maxValue = arr[0];
+        int minValue = arr[0];
+        for (int value : arr) {
+            maxValue = Math.max(maxValue, value);
+            minValue = Math.min(minValue, value);
         }
 
-        int[] sortedArr = new int[arr.length];
-        for (int i = 0; i < arr.length; i++)
-            sortedArr[counts[arr[i]]--] = arr[i];
+        // counts[i] tracks count of i - minValue.
+        int[] counts = new int[maxValue - minValue + 1];
+        for (int value : arr)
+            counts[value - minValue]++;
+        
+        int sortedIndex = 0;
+        for (int i = 0; i < counts.length; i++) {
+            // counts[i] tracks how many occurrences of i + minValue remain.
+            while (counts[i]-- > 0) {
+                // Place the value and advance to the next output position.
+                arr[sortedIndex++] = i + minValue;
+            }
+        }
 
-        return sortedArr;
+        return arr;
     }
 
 
