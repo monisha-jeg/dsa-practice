@@ -169,7 +169,7 @@ public class Sort {
                 biggerValuesStart++;
             }
         swap(arr, biggerValuesStart, pivotIndex);
-        return lastOfLesserValuesPlusOne;
+        return biggerValuesStart;
     }
 
     public static void main(String[] args) {
