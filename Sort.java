@@ -119,6 +119,9 @@ public class Sort {
     }
 
     public static int[] countingSort(int[] arr) {
+        if (arr.length <= 1)
+            return arr;
+        
         // Max value.
         int maxValueInArr = arr[0];
         for (int e : arr)
