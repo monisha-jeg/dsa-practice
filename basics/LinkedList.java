@@ -196,13 +196,13 @@ public class LinkedList {
 
     public void recursiveReverse(boolean complex) {
         if (complex == false) {
-            head = recursiveReverse(null, head);
+            head = tailRecursiveReverse(/* lastNodeOfReversedPortion= */ null, head);
         } else if (head != null) {
             complexRecursiveReverse(head);
         }
     }
 
-    Node recursiveReverse(Node lastNodeOfReversedPortion, Node toReverseStartingFromNode) {
+    Node tailRecursiveReverse(Node lastNodeOfReversedPortion, Node toReverseStartingFromNode) {
         if (toReverseStartingFromNode == null) {
             return lastNodeOfReversedPortion;
         }
@@ -213,15 +213,15 @@ public class LinkedList {
         return recursiveReverse(lastNodeOfReversedPortion, toReverseStartingFromNode);
     }
 
-    public void complexRecursiveReverse(Node current) {
-        if (current.next == null) {
-            head = current;
+    public void complexRecursiveReverse(Node reverseFromNode) {
+        if (reverseFromNode.next == null) {
+            head = reverseFromNode;
             return;
         }
-        Node temp = current.next;
-        complexRecursiveReverse(current.next);
-        current.next = null;
-        temp.next = current;
+        Node temp = reverseFromNode.next;
+        complexRecursiveReverse(reverseFromNode.next);
+        reverseFromNode.next = null;
+        temp.next = reverseFromNode;
     }
 
     // https://www.geeksforgeeks.org/dsa/find-first-node-of-loop-in-a-linked-list/
