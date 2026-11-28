@@ -4,11 +4,11 @@ public class StackfromScratch {
     LinkedList stackhead = new LinkedList();
 
     public void push(int value) {
-        stackhead.prepend(value);
+        stackhead.append(value);
     }
 
     public int pop() {
-        return stackhead.removeFirst();
+        return stackhead.deleteLast();
     }
 
     public static void run() {
