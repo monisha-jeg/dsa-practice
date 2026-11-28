@@ -53,15 +53,6 @@ public class LinkedList {
         return values;
     }
 
-    public void append(int value) {
-        Node last = getLastNode();
-        if (last == null) {
-            head = new Node(value, null);
-        } else {
-            last.next = new Node(value, null);
-        }
-    }
-
     public Node getLastNode() {
         Node current = head;
         if (current == null) {
@@ -71,6 +62,15 @@ public class LinkedList {
             current = current.next;
         }
         return current;
+    }
+    
+    public void append(int value) {
+        Node last = getLastNode();
+        if (last == null) {
+            head = new Node(value, null);
+        } else {
+            last.next = new Node(value, null);
+        }
     }
 
     public void prepend(int value) {
@@ -88,24 +88,27 @@ public class LinkedList {
         if (head == null) {
             throw new IllegalStateException();
         }
-        Node interested = head;
+        Node deleting = head;
         head = head.next;
-        return interested.value;
+        return deleting.value;
     }
 
-    public void deleteLast() {
+    public int deleteLast() {
         if (head == null) {
             return;
         }
         if (head.next == null) {
+            int value = head.value;
             head = null;
-            return;
+            return value;
         }
         Node current = head;
         while (current.next.next != null) {
             current = current.next;
         }
+        int value = current.next.value;
         current.next = null;
+        return value.
     }
 
     public void insertNodeAt(int p, int value) {
