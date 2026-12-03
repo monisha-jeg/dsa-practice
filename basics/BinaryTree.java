@@ -317,8 +317,8 @@ public class BinaryTree {
         while (!queue.isEmpty()) {
             TreeNode curr = queue.poll();
             if (curr.value == value && nodeToDelete == null) {
+                // This check only happens for root.
                 nodeToDelete = curr;
-                // parentOfNodeToDelete will be set when we find it as a child below
             }
             if (curr.left != null) {
                 if (curr.left.value == value && nodeToDelete == null) {
