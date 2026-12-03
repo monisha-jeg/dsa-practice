@@ -319,8 +319,6 @@ public class BinaryTree {
             if (curr.value == value && nodeToDelete == null) {
                 nodeToDelete = curr;
                 // parentOfNodeToDelete will be set when we find it as a child below
-                if (curr == root)
-                    parentOfNodeToDelete = null;
             }
             if (curr.left != null) {
                 if (curr.left.value == value && nodeToDelete == null) {
