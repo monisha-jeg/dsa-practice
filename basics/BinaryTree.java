@@ -26,6 +26,7 @@ public class BinaryTree {
         return search(root, value, 0);
     }
 
+    /** Returns the level of the found value or -1. */
     private int search(TreeNode node, int value, int currentIndex) {
         if (node == null) {
             return -1;
@@ -175,7 +176,7 @@ public class BinaryTree {
 
     /**
      * Complicated, I wrote it, moves value by value instead of a single move, seems
-     * correct althought he oiutput tree will be diferent from what the standard
+     * correct althought he output tree will be different from what the standard
      * algorithm returns.
      */
     public void delete_byMovingValues(int value) {
@@ -239,7 +240,7 @@ public class BinaryTree {
         return node.left == null && node.right == null;
     }
 
-    /** This is the standard algorithmf or binary tree deletion. AI-written. */
+    /** This is the standard algorithm for binary tree deletion. AI-written. */
     public void delete_byReplacingWithDeepestValue(int value) {
         if (root == null)
             return;
