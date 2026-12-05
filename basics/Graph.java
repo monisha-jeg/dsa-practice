@@ -2,8 +2,8 @@ package basics;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
-import java.util.Stack;
 import java.util.Queue;
+import java.util.Stack;
 
 public class Graph {
     public ArrayList<ArrayList<Integer>> adjList = new ArrayList<>();
@@ -104,7 +104,7 @@ public class Graph {
     private void bfs(int vertex, ArrayList<Boolean> visited, ArrayList<Integer> result) {
         Queue<Integer> queue = new LinkedList<>();
         queue.offer(vertex);
-        while (queue.size() > 0) {
+        while (!queue.isEmpty()) {
             int v = queue.poll();
             if (visited.get(v)) {
                 continue;
